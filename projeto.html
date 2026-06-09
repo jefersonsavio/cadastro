@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto - Cadastro de Livro</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="estilo.css">
+    <script type="text/javascript" src="vue.js"></script>
+</head>
+
+<body class="meu-fundo min-vh-100">
+    <div class="text-center mt-4">
+        <p class="mb-2 fw-bold fs-5 text-dark d-flex align-items-center justify-content-center gap-2">
+            <span>📞</span> Telefone de Contato:
+        </p>
+        <a href="https://wa.me" target="_blank" class="btn btn-success fw-bold px-9 shadow-sm">
+            (16) 994221437
+        </a>
+        <p class="mb-0  fw-bold small text-muted mt-2">Fale conosco pelo WhatsApp</p>
+    </div>
+    <div id="app" class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h1>Cadastro de Orçamento</h1>
+                <form action="#" method="post" @submit.prevent="salvar()">
+                    <label for="servico">SERVIÇO:</label>
+                    <select id="servico" class="form-select mb-2" v-model="servico">
+                        <option value="" disabled selected>Selecione uma opção...</option>
+                        <option value="Pintura">Pintura</option>
+                        <option value="Pedreiro">Pedreiro</option>
+                        <option value="Eletrecista">Eletricista</option>
+                    </select>
+                    <label for="cliente">CLIENTE:</label>
+                    <input type="text" class="form-control mb-2" v-model="cliente">
+                    <label for="profissional">PROFISSIONAL:</label>
+                    <input type="text" class="form-control mb-2" v-model="profissional">
+                    <label for="valor">VALOR EM REAIS:</label>
+                    <input type="number" class="form-control mb-2" v-model="valor">
+                    <div v-if="verificar()">
+                        <button class="btn btn-primary w-100 fw-bold">SALVAR</button>
+                    </div>
+                    <div v-else="verificar()">
+                        <button class="btn btn-primary w-100 fw-bold" disabled>SALVAR</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-md-6">
+                <h1>Lista de Orçamentos</h1>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Serviço</th>
+                            <th>Cliente</th>
+                            <th>Profissional</th>
+                            <th>valor</th>
+                            <th>ALTERAR</th>
+                            <th>EXCLUIR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="(orcamento, posicao) in listaOrcamentos">
+                            <td>{{ orcamento.servico }}</td>
+                            <td>{{ orcamento.cliente }}</td>
+                            <td>{{ orcamento.profissional }}</td>
+                            <td>{{ orcamento.valor }}</td>
+                            <td><a href="#" class="btn btn-primary btn-sm" @click="alterar(posicao)">ALTERAR</a></td>
+                            <td>
+                                <a href="#" class="btn btn-danger btn-sm" @click="excluir(posicao)">EXCLUIR</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        class Orcamento {
+            constructor(servico, cliente, profissional, valor) {
+                this.servico = servico
+                this.cliente = cliente
+                this.profissional = profissional
+                this.valor = valor
+            }
+        }
+
+        let app = new Vue({
+            el: '#app',
+            data: {
+                servico: '',
+                cliente: '',
+                profissional: '',
+                valor: '',
+                posicao: -1,
+                listaOrcamentos: []
+            },
+            methods: {
+                salvar: function () {
+                    let orcamento = new Orcamento(this.servico, this.cliente, this.profissional, this.valor)
+                    if (this.posicao == -1) {
+                        this.listaOrcamentos.push(orcamento)
+                    } else {
+                        Vue.set(this.listaOrcamentos, this.posicao, orcamento)
+                    }
+                    this.armazenar()
+                    this.limpar()
+                },
+                verificar: function () {
+                    return this.servico != '' && this.cliente != '' && this.profissional != '' && this.valor != ''
+                },
+                limpar: function () {
+                    this.posicao = -1
+                    this.servico = ''
+                    this.cliente = ''
+                    this.profissional = ''
+                    this.valor = ''
+                },
+                alterar: function (posicao) {
+                    this.posicao = posicao
+                    this.servico = this.listaOrcamentos[posicao].servico
+                    this.cliente = this.listaOrcamentos[posicao].cliente
+                    this.profissional = this.listaOrcamentos[posicao].profissional
+                    this.valor = this.listaOrcamentos[posicao].valor
+                },
+                excluir: function (posicao) {
+                    if (confirm('Tem certeza que deseja excluir?')) {
+                        this.listaOrcamentos.splice(posicao, 1)
+                        this.armazenar()
+                    }
+                },
+                armazenar: function () {
+                    localStorage.setItem('listaOrcamentos', JSON.stringify(this.listaOrcamentos))
+                },
+                carregar: function () {
+                    let dados = localStorage.getItem('listaOrcamentos')
+                    if (dados != null) {
+                        this.listaOrcamentos = JSON.parse(dados)
+                    }
+                },
+
+            },
+            created() {
+                this.carregar()
+            }
+        })
+    </script>
+    <footer class="rodape-customizado">
+        <div class="container text-center">
+            <p class="slogan">✨✨ O MELHOR PARA SUA OBRA! ✨✨</p>
+            <p class="direitos">&copy; 2026 Cadastro de Orçamentos. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

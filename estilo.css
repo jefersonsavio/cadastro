@@ -1,0 +1,39 @@
+body.meu-fundo {
+    background-image: url('wall.jpeg') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    opacity: 1.5;
+}
+
+label {
+    font-weight: bold !important;
+}
+
+body.meu-fundo {
+    display: flex;
+    flex-direction: column;
+}
+
+.rodape-customizado {
+    margin-top: auto;
+    width: 100%;
+    padding: 15px 0;
+    background-color: rgba(10, 33, 56, 1.5) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rodape-customizado .slogan {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.rodape-customizado .direitos {
+    font-size: 0.95rem;
+    color: rgba(233, 223, 223, 0.773);
+    margin-bottom: 0;
+}
